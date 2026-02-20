@@ -2,32 +2,33 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>YouTube Web App</title>
-
+  <title>YT Web App</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#000000">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-</head>
-<body style="margin:0; padding:0; background:black;">
-
-  <script>
-    // Desktop mode force (optional)
-    Object.defineProperty(navigator, 'userAgent', {
-      get: function () {
-        return "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115 Safari/537.36";
-      }
-    });
-
-    // Redirect to YouTube
-    window.location.href = "https://m.youtube.com";
-  </script>
-
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
+  <meta name="theme-color" content="#000000">
+  <style>
+    html, body {
+      margin:0;
+      padding:0;
+      height:100%;
+      background:black;
     }
-  </script>
+    iframe {
+      border:none;
+      width:100%;
+      height:100%;
+    }
+  </style>
+</head>
+<body>
+
+<iframe src="https://m.youtube.com"></iframe>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
 
 </body>
 </html>
